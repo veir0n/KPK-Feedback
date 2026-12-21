@@ -6,9 +6,10 @@
 <form class="bar"><input aria-label="Поиск" placeholder="Поиск по обращениям" name="q" value="{{request.args.get('q','')}}">
 <select aria-label="Категория" name="category"><option value="">Все категории</option>{% for c in cats %}<option {% if request.args.category==c %}selected{% endif %}>{{c}}</option>{% endfor %}</select>
 <select aria-label="Статус" name="status"><option value="">Все статусы</option>{% for s in states %}<option {% if request.args.status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select>
+<select name="equipment" aria-label="Оборудование"><option value="">Всё оборудование</option>{% for item in equipment_types %}<option {% if request.args.equipment==item %}selected{% endif %}>{{item}}</option>{% endfor %}</select>
 <button>Найти</button><a href="/desk">Сбросить</a><button formaction="/export">Скачать CSV</button></form>
 <p>Найдено {{rows|length}} &nbsp; · &nbsp; Новых {{counts[0]}} &nbsp; · &nbsp; В работе {{counts[1]}} &nbsp; · &nbsp; Закрыто {{counts[2]}}</p>
-{% for row in rows %}<article class="card"><small>№ {{row.id}} &nbsp; / &nbsp; {{row.created}}</small>
+{% for row in rows %}<article class="card"><small>№ {{row.id}} &nbsp; / &nbsp; {{row.created}} · {{row.equipment or "Общий вопрос"}}</small>
 <h3>{{row.subject}}</h3><div class="message">{{row.body}}</div><p>{{row.name}} · {{row.email}} {% if row.phone %} · {{row.phone}}{% endif %}</p>
 <form class="bar" method="post" action="/change/{{row.id}}">{{token()}}{{choose('category',cats,row.category,'Категория')}}{{choose('status',states,row.status,'Статус')}}<button>Сохранить</button></form></article>
 {% else %}<div class="card">Обращений нет. Проверьте фильтры или создайте <a href="/">новое обращение</a>.</div>{% endfor %}

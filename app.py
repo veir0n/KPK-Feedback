@@ -5,7 +5,7 @@ from pathlib import Path
 from collections import defaultdict, deque
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, Response
-from logic import CATEGORIES, STATES, FIELDS, classify, validate, export
+from logic import EQUIPMENT, CATEGORIES, STATES, FIELDS, classify, validate, export
 
 
 def create_app(path, password):
@@ -18,7 +18,11 @@ def create_app(path, password):
         id INTEGER PRIMARY KEY, created TEXT DEFAULT (datetime('now','localtime')),
         name TEXT, email TEXT, phone TEXT, subject TEXT, body TEXT,
         category TEXT, status TEXT DEFAULT 'Новое')""")
+    if "equipment" not in {r[1] for r in conn.execute("PRAGMA table_info(tickets)")}:
+        conn.execute("ALTER TABLE tickets ADD COLUMN equipment TEXT NOT NULL DEFAULT ''")
+        conn.commit()
     conn.close()
+    app.jinja_env.globals["equipment_types"] = EQUIPMENT
 
     def db():
         if "db" not in g:
@@ -57,7 +61,7 @@ def create_app(path, password):
 
     @app.route("/", methods=["GET", "POST"])
     def form():
-        data = {k: request.form.get(k, "").strip() for k in FIELDS}
+        data = {k: request.form.get(k, "").strip() for k in (*FIELDS, "equipment")}
         if request.method == "POST":
             error = validate(data)
             if error:
@@ -66,7 +70,7 @@ def create_app(path, password):
                 return render_template("form.html", data=data, error="Слишком много обращений. Повторите через минуту."), 429
             category = classify(data["subject"] + " " + data["body"])
             with db() as con:
-                key = con.execute("INSERT INTO tickets(name,email,phone,subject,body,category) VALUES(?,?,?,?,?,?)",
+                key = con.execute("INSERT INTO tickets(name,email,phone,subject,body,equipment,category) VALUES(?,?,?,?,?,?,?)",
                                   (*data.values(), category)).lastrowid
             flash(f"Обращение № {key} сохранено. Категория — {category}.")
             return redirect("/")
@@ -92,7 +96,7 @@ def create_app(path, password):
     def selection():
         q = request.args.get("q", "").strip().casefold()
         for row in db().execute("SELECT * FROM tickets ORDER BY id DESC"):
-            if all(not request.args.get(k) or request.args[k] == row[k] for k in ("category", "status")):
+            if all(not request.args.get(k) or request.args[k] == row[k] for k in ("category", "status", "equipment")):
                 if q in " ".join(map(str, row)).casefold():
                     yield row
 

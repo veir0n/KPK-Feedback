@@ -72,3 +72,23 @@ def test_restart(tmp_path):
     other = create_app(path, "second").test_client()
     other.get("/")
     assert "Цена котла" in send(other, "/login", password="second").text
+
+@pytest.mark.parametrize("text,expected", [
+    ("Сколько стоит котёл КВм-1,6?", "Продажи"),
+    ("Возможна ли доставка экономайзера в Барнаул?", "Доставка"),
+    ("Необходим ремонт системы топливоподачи", "Сервис"),
+    ("Котёл вышел из строя в течение гарантийного срока", "Гарантия"),
+    ("Необходимо получить счёт на оплату оборудования", "Бухгалтерия"),
+    ("Не работает конвейер", "Сервис"),
+    ("Подбор модульной котельной", "Продажи")])
+def test_kpk(text, expected):
+    assert classify(text) == expected
+
+
+def test_equipment(client):
+    assert send(client, **DATA, equipment="invalid").status_code == 422
+    send(client, **DATA, equipment="Водогрейные котлы")
+    send(client, "/login", password="test")
+    assert "Цена котла" in client.get("/desk?equipment=Водогрейные+котлы").text
+    assert "Цена котла" not in client.get("/desk?equipment=Экономайзеры").text
+    assert "Водогрейные котлы" in client.get("/export").data.decode("utf-8-sig")

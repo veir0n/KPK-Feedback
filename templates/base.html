@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>КПК · Обратная связь</title><link rel="stylesheet" href="/static/style.css">
 {% macro token() %}<input type="hidden" name="token" value="{{ session.token }}">{% endmacro %}
-<header><nav><a href="/" class="brand"><b>КПК</b><span>Котельно-промышленная<br>компания</span></a>
+<header><nav><a href="/" class="brand"><img src="/static/kpk.png" alt="КПК — Котельно-промышленная компания"></a>
 {% if session.staff %}<a href="/desk">Обращения</a><form method="post" action="/logout">{{token()}}<button>Выйти</button></form>
 {% elif request.path=='/' %}<a href="/login">Вход для сотрудников →</a>{% else %}<a href="/">← К форме</a>{% endif %}</nav></header>
 <main>{% for msg in get_flashed_messages() %}<aside role="status">{{msg}}</aside>{% endfor %}
