@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" class="card login">{{token()}}<h2>Вход для сотрудников</h2>
+<p>Пароль указан в окне запуска приложения.</p><label>Пароль<input required type="password" name="password" autocomplete="current-password"></label><button>Войти</button></form>
+{% endblock %}

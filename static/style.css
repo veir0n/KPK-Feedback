@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#122e51;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#102e52;color:white}nav,main{width:min(1080px,92%);margin:auto}nav,.brand,.bar{display:flex;align-items:center;gap:16px}
+nav{min-height:84px}a{color:#185397}nav a{color:white;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+.brand{margin-right:auto;line-height:1.2;font-size:13px}.brand b{font:bold italic 33px Arial;letter-spacing:-2px;border-right:1px solid #6180a4;padding-right:16px}
+main{padding:42px 0}.layout{display:grid;grid-template-columns:34% 1fr;gap:6%}section{padding-top:35px}
+small{font-weight:700;letter-spacing:1.4px;color:#275f99}h1{font-size:clamp(42px,5vw,66px);line-height:1.02;letter-spacing:-2px;margin:20px 0}
+p,footer,em{color:#526780}section p{font-size:18px}svg{width:90%;color:#6388ae;margin-top:30px}
+.card{background:white;border:1px solid #d6e0ed;border-radius:16px;padding:clamp(20px,3vw,36px);box-shadow:0 6px 24px #122e5108;margin-bottom:16px;overflow-wrap:anywhere}
+h2{margin:0 0 20px;font-size:26px}label{display:block;font-weight:600;font-size:14px;margin-bottom:18px}em{font-weight:400;font-size:12px}
+input,textarea,select,button{padding:12px 14px;border:1px solid #bacadd;border-radius:8px;font:15px "Segoe UI",Arial;color:inherit;background:white}
+label input,textarea{width:100%;margin-top:7px;display:block;resize:vertical}button{background:#165ca7;color:white;border:0;cursor:pointer;font-weight:600}button:hover{background:#12457a}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bar{flex-wrap:wrap;gap:10px}.bar input{flex:1;min-width:160px}.message{white-space:pre-wrap}
+footer{margin-top:28px;font-size:13px}.login{margin:36px auto;max-width:460px}aside{background:#d6f4eb;padding:16px;margin-bottom:18px;border-radius:8px}.error{background:#ffe5dd;color:#882a16}
+@media(max-width:760px){.layout,.pair{display:block}section{padding:0}svg,.brand span,h1 br{display:none}h1 br{display:block}h1{font-size:36px}main{padding:20px 0}.bar>*{width:100%}nav{gap:10px}}

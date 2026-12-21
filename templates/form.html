@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="layout"><section><small>СЛУЖБА ПОДДЕРЖКИ</small><h1>Обратная<br>связь</h1>
+<p>Задайте вопрос о подборе котла, доставке или обслуживании оборудования.</p>
+<svg viewBox="0 0 310 148" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M4 137H304M15 137V69L75 40V69L135 40V69L195 40V137M211 137L217 12H237L243 137M254 137L259 35H277L283 137M216 25H238M258 48H278M30 137V89H79V137M96 89H128V110H96ZM145 89H177V110H145ZM30 99H79M30 109H79M30 119H79"/></svg></section>
+<form method="post" class="card">{{token()}}<h2>Новое обращение</h2>
+<label>Имя и фамилия<input required name="name" maxlength="100" value="{{data.name}}" autocomplete="name"></label>
+<div class="pair"><label>Электронная почта<input type="email" name="email" maxlength="160" required value="{{data.email}}" placeholder="name@example.org"></label>
+<label>Телефон <em>необязательно</em><input type="tel" name="phone" maxlength="25" value="{{data.phone}}" placeholder="+7 (___) ___-__-__"></label></div>
+<label>Тема<input required name="subject" maxlength="150" value="{{data.subject}}" placeholder="Например, стоимость котла"></label>
+<label>Сообщение<textarea required name="body" maxlength="3000" rows="5" placeholder="Укажите модель оборудования и опишите вопрос">{{data.body}}</textarea></label>
+<button>Отправить обращение →</button></form></div>{% endblock %}
