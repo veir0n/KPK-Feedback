@@ -124,7 +124,16 @@ def create_app(path, password):
     return app
 
 
+def staff_password():
+    local = Path(__file__).with_name(".env.staff")
+    password = local.read_text(encoding="utf-8-sig").strip() if local.exists() else ""
+    if not password:
+        password = secrets.token_urlsafe(9)
+        print("Пароль сотрудника на этот запуск:", password, flush=True)
+    return password
+
+
 if __name__ == "__main__":
-    password = secrets.token_urlsafe(9)
-    print("Пароль сотрудника на этот запуск:", password, flush=True)
-    create_app(Path(__file__).with_name("tickets.sqlite"), password).run(host="127.0.0.1", port=5050)
+    import os
+    create_app(Path(__file__).with_name("tickets.sqlite"), staff_password()).run(
+        host="127.0.0.1", port=int(os.getenv("KPK_PORT", "5050")))
